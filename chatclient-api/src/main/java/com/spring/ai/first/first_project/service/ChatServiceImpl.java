@@ -1,5 +1,6 @@
 package com.spring.ai.first.first_project.service;
 
+import com.spring.ai.first.first_project.pojo.ResponseWithListObject;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.stereotype.Service;
 
@@ -24,5 +25,12 @@ public class ChatServiceImpl implements ChatSetvice {
                 .content();
 
         return content;
+    }
+
+    @Override
+    public ResponseWithListObject getResponseWithListObjects(String query) {
+        return chatClient.prompt(query)
+                .call()
+                .entity(ResponseWithListObject.class);
     }
 }
