@@ -1,5 +1,6 @@
 package com.spring.ai.first.first_project.controller;
 
+import com.spring.ai.first.first_project.service.ChatSetvice;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,15 +12,15 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping
 public class ChatController {
 
-    private final ChatClient chatClient;
+    private ChatSetvice chatSetvice;
 
-    public ChatController(ChatClient.Builder chatClientBuilder) {
-        this.chatClient = chatClientBuilder.build();
+    public ChatController(ChatSetvice chatSetvice) {
+        this.chatSetvice = chatSetvice;
     }
 
     @GetMapping("/chat")
     public ResponseEntity<String> chat(@RequestParam(value = "q", required = true) String q) {
-        var resultResponse = chatClient.prompt(q).call().content();
+        var resultResponse = chatSetvice.chat(q);
         return ResponseEntity.ok(resultResponse);
     }
 }
