@@ -1,0 +1,2 @@
+package com.spring.ai.first.first_project.service;public class ChatServiceImpl {
+}
