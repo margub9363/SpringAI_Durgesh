@@ -1,0 +1,32 @@
+package com.spring.ai.first.first_project.service;
+
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.beans.factory.annotation.Value;
+import org.springframework.core.io.Resource;
+import org.springframework.stereotype.Service;
+
+@Service
+public class ChatServiceImpl implements ChatSetvice {
+
+    private ChatClient chatClient;
+
+    public ChatServiceImpl(ChatClient.Builder chatClient) {
+        this.chatClient = chatClient.build();
+    }
+
+    @Value("classpath:/prompts/user-message.st")
+    private Resource userMessage;
+
+    @Value("classpath:/prompts/system-message.st")
+    private Resource systemMessage;
+
+    @Override
+    public String chatTemplate(String query) {
+        return this.chatClient
+                .prompt()
+                .system(system -> system.text(this.systemMessage))
+                .user(user -> user.text(this.userMessage).param("concept", query))
+                .call()
+                .content();
+    }
+}
