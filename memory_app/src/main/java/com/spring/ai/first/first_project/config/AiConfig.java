@@ -1,0 +1,36 @@
+package com.spring.ai.first.first_project.config;
+
+import com.spring.ai.first.first_project.advisors.TokenPrintAdvisor;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.MessageChatMemoryAdvisor;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
+import org.springframework.ai.chat.memory.ChatMemory;
+import org.springframework.ai.openai.OpenAiChatOptions;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+
+
+@Configuration
+public class AiConfig {
+
+    private Logger logger = LoggerFactory.getLogger(AiConfig.class);
+
+    @Bean
+    public ChatClient chatClient(ChatClient.Builder builder, ChatMemory chatMemory) {
+
+        this.logger.info("ChatMemoryImplementation class: " + chatMemory.getClass().getName());
+
+        MessageChatMemoryAdvisor messageChatMemoryAdvisor = MessageChatMemoryAdvisor.builder(chatMemory).build();
+
+        return builder
+//                .defaultAdvisors(new SimpleLoggerAdvisor())
+                .defaultAdvisors(messageChatMemoryAdvisor,new SimpleLoggerAdvisor())
+                .defaultSystem("You are a helpful coding assistant. You are an expert in coding.")
+                .defaultOptions(OpenAiChatOptions.builder()
+                        .model("gpt-5-nano")
+                        .temperature(1.0))
+                .build();
+    }
+}
