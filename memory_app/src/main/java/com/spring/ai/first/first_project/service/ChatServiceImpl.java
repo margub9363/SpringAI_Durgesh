@@ -24,13 +24,13 @@ public class ChatServiceImpl implements ChatSetvice {
     private Resource systemMessage;
 
     @Override
-    public String chatTemplate(String query) {
+    public String chatTemplate(String query, String userId) {
         return this.chatClient
                 .prompt()
-//                .advisors(advisor-> advisor.param(ChatMemory.CONVERSATION_ID,"user-101"))
-                .advisors(advisor-> advisor.param(ChatMemory.CONVERSATION_ID,"user-101"))
-//                .system(system -> system.text(this.systemMessage))
-                .user(user -> user.text(this.userMessage).param("concept", query))
+                .advisors(advisorSpec-> advisorSpec.param(ChatMemory.CONVERSATION_ID,userId))
+//                .system(system-> system.text(this.systemMessage))
+                .user(query)
+//                .user(user -> user.text(this.userMessage).param("concept", query))
                 .call()
                 .content();
     }

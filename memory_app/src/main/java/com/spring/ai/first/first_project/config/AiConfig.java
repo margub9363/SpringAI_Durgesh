@@ -29,8 +29,9 @@ public class AiConfig {
                 .defaultAdvisors(messageChatMemoryAdvisor,new SimpleLoggerAdvisor())
                 .defaultSystem("You are a helpful coding assistant. You are an expert in coding.")
                 .defaultOptions(OpenAiChatOptions.builder()
-                        .model("gpt-5-nano")
-                        .temperature(1.0))
+                        .model("gpt-4o-mini")
+                        .temperature(0.3)
+                        .maxTokens(200))
                 .build();
     }
 }

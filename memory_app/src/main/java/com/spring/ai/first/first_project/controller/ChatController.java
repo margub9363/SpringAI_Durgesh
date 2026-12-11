@@ -2,10 +2,7 @@ package com.spring.ai.first.first_project.controller;
 
 import com.spring.ai.first.first_project.service.ChatSetvice;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RequestParam;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 import reactor.core.publisher.Flux;
 
 @RestController
@@ -19,8 +16,9 @@ public class ChatController {
     }
 
     @GetMapping("/chat")
-    public ResponseEntity<String> chat(@RequestParam(value = "q", required = true) String q) {
-        return ResponseEntity.ok(chatSetvice.chatTemplate(q));
+    public ResponseEntity<String> chat(@RequestParam(value = "q", required = true) String q,
+                                       @RequestHeader("userId") String userId) {
+        return ResponseEntity.ok(chatSetvice.chatTemplate(q,userId));
     }
 
     @GetMapping("/stream-chat")
