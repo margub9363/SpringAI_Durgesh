@@ -1,5 +1,6 @@
 package com.spring.ai.first.first_project.config;
 
+import com.spring.ai.first.first_project.advisors.TokenPrintAdvisor;
 import org.springframework.ai.chat.client.ChatClient;
 import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.ai.openai.OpenAiChatOptions;
@@ -12,7 +13,8 @@ public class AiConfig {
     @Bean
     public ChatClient chatClient(ChatClient.Builder builder) {
         return builder
-                .defaultAdvisors(new SimpleLoggerAdvisor())
+//                .defaultAdvisors(new SimpleLoggerAdvisor())
+                .defaultAdvisors(new TokenPrintAdvisor())
                 .defaultSystem("You are a helpful coding assistant. You are an expert in coding.")
                 .defaultOptions(OpenAiChatOptions.builder()
                         .model("gpt-4o-mini")
