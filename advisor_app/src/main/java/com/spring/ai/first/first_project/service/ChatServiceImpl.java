@@ -1,6 +1,7 @@
 package com.spring.ai.first.first_project.service;
 
 import org.springframework.ai.chat.client.ChatClient;
+import org.springframework.ai.chat.client.advisor.SimpleLoggerAdvisor;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.io.Resource;
 import org.springframework.stereotype.Service;
@@ -10,8 +11,8 @@ public class ChatServiceImpl implements ChatSetvice {
 
     private ChatClient chatClient;
 
-    public ChatServiceImpl(ChatClient.Builder chatClient) {
-        this.chatClient = chatClient.build();
+    public ChatServiceImpl(ChatClient chatClient) {
+        this.chatClient = chatClient;
     }
 
     @Value("classpath:/prompts/user-message.st")
@@ -24,6 +25,7 @@ public class ChatServiceImpl implements ChatSetvice {
     public String chatTemplate(String query) {
         return this.chatClient
                 .prompt()
+//                .advisors(new SimpleLoggerAdvisor())
                 .system(system -> system.text(this.systemMessage))
                 .user(user -> user.text(this.userMessage).param("concept", query))
                 .call()
