@@ -1,0 +1,95 @@
+[33mcommit ddd8e80160ad2e92efd061eb0b94cf9a8374cf22[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m, [m[1;31morigin/HEAD[m[33m)[m
+Author: margub9363 <69838623+margub9363@users.noreply.github.com>
+Date:   Sat Dec 12 11:55:49 2026 +0530
+
+    7:35:31 Setting up RAG
+
+[33mcommit 3d8668c8c789baf5e764c8ca6bc26a83926f8579[m
+Author: margub9363 <69838623+margub9363@users.noreply.github.com>
+Date:   Sat Dec 12 08:25:54 2026 +0530
+
+    Configured MySql JDBC memory
+
+[33mcommit 798300575bb9be4158f9a42db81f3faf2fe86e38[m
+Author: margub9363 <69838623+margub9363@users.noreply.github.com>
+Date:   Fri Dec 11 17:03:42 2026 +0530
+
+    6:23:05 Added a memory with conversation id
+
+[33mcommit 3267c2a989c7af52ca1b2374687743045e55c681[m
+Author: margub9363 <69838623+margub9363@users.noreply.github.com>
+Date:   Fri Dec 11 16:42:55 2026 +0530
+
+    Basic sectup for Memory
+
+[33mcommit 95e689d3e68d0f0b0e6d7ee2e333ad3d9f9c5549[m
+Author: margub9363 <69838623+margub9363@users.noreply.github.com>
+Date:   Fri Dec 11 15:43:35 2026 +0530
+
+    5:51:00 Basic setup before implementing a memory
+
+[33mcommit ad0ba56913e19e635fadde31ae8d99b74ba32429[m
+Author: margub9363 <69838623+margub9363@users.noreply.github.com>
+Date:   Fri Dec 11 10:33:42 2026 +0530
+
+    Implemented Custom Advisor
+
+[33mcommit cf920a40ed71d55e5b2a9c33fd1b00bb1c1f714e[m
+Author: margub9363 <69838623+margub9363@users.noreply.github.com>
+Date:   Fri Dec 11 09:41:39 2026 +0530
+
+    4:45:00 Simple Logger Advisor configured
+
+[33mcommit 84d695090eebaa79e1c14608c1f8a1996761e864[m
+Author: margub9363 <69838623+margub9363@users.noreply.github.com>
+Date:   Thu Dec 10 23:38:11 2026 +0530
+
+    4:29:44 Project Setup for Advisor
+
+[33mcommit a4d06f9135f16a15360df34bb656aa0aefebb797[m
+Author: margub9363 <69838623+margub9363@users.noreply.github.com>
+Date:   Thu Dec 10 15:15:07 2026 +0530
+
+    3:15:40 Entity in chat client
+
+[33mcommit 824325bae849c1b48611a598deb43982157ff3b7[m
+Author: margub9363 <69838623+margub9363@users.noreply.github.com>
+Date:   Thu Dec 10 12:10:30 2026 +0530
+
+    2:53:00 Configured Chat Service
+
+[33mcommit ac983901c849d3c5ed9868c1806645a9b9bbe637[m
+Author: margub9363 <69838623+margub9363@users.noreply.github.com>
+Date:   Thu Dec 10 12:10:01 2026 +0530
+
+    2:53:00 Configured Chat Service
+
+[33mcommit 5b6a1963c431e25ae3f38f2106a984618a681779[m
+Author: margub9363 <69838623+margub9363@users.noreply.github.com>
+Date:   Thu Dec 10 11:50:43 2026 +0530
+
+    2:47 Setting up chatclient-api project
+
+[33mcommit 4352c8dad388ec7d0089c9ed8932e34c953a185e[m
+Author: margub9363 <69838623+margub9363@users.noreply.github.com>
+Date:   Thu Dec 10 11:17:48 2026 +0530
+
+    2:43:42 Configured Chat client for ollama and openAi
+
+[33mcommit caf7af0cfd3b21e4e8aa1ef35d39b4c334d69326[m
+Author: margub9363 <69838623+margub9363@users.noreply.github.com>
+Date:   Wed Dec 9 16:45:40 2026 +0530
+
+    Basic Setups
+
+[33mcommit dbcc709448d8cde10b10a188d9b3409a27e47713[m
+Author: margub9363 <69838623+margub9363@users.noreply.github.com>
+Date:   Wed Dec 9 12:07:43 2026 +0530
+
+    43:00 Basic project architecture
+
+[33mcommit 1e8b8148a76c51901924615bbbc032c6cff5708c[m
+Author: margub9363 <69838623+margub9363@users.noreply.github.com>
+Date:   Wed Dec 9 11:44:16 2026 +0530
+
+    Initial commit

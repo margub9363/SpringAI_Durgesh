@@ -19,14 +19,14 @@ public class AiConfig {
 
     private Logger logger = LoggerFactory.getLogger(AiConfig.class);
 
-    @Bean
-    public ChatMemory chatMemory(JdbcChatMemoryRepository repository) {
-
-        return MessageWindowChatMemory.builder()
-                .chatMemoryRepository(repository)
-                .maxMessages(20)
-                .build();
-    }
+//    @Bean
+//    public ChatMemory chatMemory(JdbcChatMemoryRepository repository) {
+//
+//        return MessageWindowChatMemory.builder()
+//                .chatMemoryRepository(repository)
+//                .maxMessages(20)
+//                .build();
+//    }
 
     @Bean
     public ChatClient chatClient(ChatClient.Builder builder, ChatMemory chatMemory) {
